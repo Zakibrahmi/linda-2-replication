@@ -17,7 +17,7 @@ Linda 2.0 interprets natural-language requests as typed Linda operations and che
 
 ## Run the code
 
-Use Python 3.11 or later. Offline verification uses the frozen benchmark and recorded trial logs in `ESM_1.zip`. The Zenodo link for these inputs will be added after the deposit is published.
+Use Python 3.11 or later. Offline verification uses the frozen benchmark and recorded trial logs in [ESM_1.zip on Zenodo](https://doi.org/10.5281/zenodo.24791770).
 
 Extract the archive and run this command from its root:
 

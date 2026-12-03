@@ -21,7 +21,9 @@ Linda 2.0 interprets natural-language requests as typed Linda operations and che
 
 ## Reproduce the results
 
-The full archive is being prepared for deposit on Zenodo. Once it is available, extract `ESM_1.zip` and run this command from its root with Python 3.11 or later:
+GitHub is the source-code repository. The two largest raw trial logs exceed GitHub’s [100 MiB limit per file for regular Git repositories](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github). They are included with the frozen benchmark in `ESM_1.zip`, which is being prepared for deposit on Zenodo.
+
+Once the Zenodo record is public, download and extract `ESM_1.zip`, then run this command from its root with Python 3.11 or later:
 
     python -B reproduce.py
 

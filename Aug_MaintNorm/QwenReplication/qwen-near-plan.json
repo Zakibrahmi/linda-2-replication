@@ -1,0 +1,19 @@
+{
+  "evaluation_conditions": [
+    "EL2-Typed-ID-Read-Aware-4Calls",
+    "EL2-Typed-ID-4Calls",
+    "Native-Linda-4Calls"
+  ],
+  "baseline_condition": "Native-Linda-4Calls",
+  "seed": 20261121,
+  "greedy": true,
+  "call_limit_per_request": 4,
+  "draws": 10000,
+  "interpreter": {
+    "model": "qwen/qwen3.8-27b",
+    "family": "Qwen3.8",
+    "provider": "near-ai/fp8",
+    "revision": "undisclosed",
+    "output_tokens": 2048
+  }
+}

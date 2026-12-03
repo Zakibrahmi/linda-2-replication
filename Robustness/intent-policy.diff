@@ -1,0 +1,43 @@
+--- Experiments/runner.py
++++ Robustness/runner.py
+@@ -133,7 +133,7 @@
+ 
+ 
+ class Coordinator:
+-    def __init__(self, store, condition, endpoint, encoder, retrieval, seed, greedy=False):
++    def __init__(self, store, condition, endpoint, encoder, retrieval, seed, greedy=False, *, native_intent_policy=False):
+         self.store = store
+         self.condition = condition
+         self.endpoint = endpoint
+@@ -141,6 +141,7 @@
+         self.retrieval = retrieval
+         self.seed = seed
+         self.greedy = greedy
++        self.native_intent_policy = native_intent_policy
+ 
+     def execute(self, case, caller, key, *, accepted=None, first_reference=None, allocation=None, fault=None):
+         started = time.monotonic() if accepted is None else accepted
+@@ -248,7 +249,7 @@
+                                           "proposed_effect": expected,
+                                           "observed_effect_cues": sorted(observed)})
+                     return spec("clarify")
+-            if self.condition == "EL2-Typed-ID-Read-Aware-4Calls" and answer["operation"] in EFFECT:
++            if (self.condition == "EL2-Typed-ID-Read-Aware-4Calls" or self.native_intent_policy) and answer["operation"] in EFFECT:
+                 operation = answer["operation"]
+                 explicit_acquire = explicit_acquisition_intent(context["utterance"])
+                 explicit_observe = explicit_observation_intent(context["utterance"])
+@@ -545,11 +546,12 @@
+     return spec(op, case["schema"], where=values)
+ 
+ 
+-def request_run(path, case, mode, endpoint, encoder, retrieval, seed, greedy):
++def request_run(path, case, mode, endpoint, encoder, retrieval, seed, greedy, *, native_intent_policy=False):
+     store = Store(path, "table" if mode == "Transactional-Store" else "linda")
+     store.seed(case["fixtures"])
+     before = {row["id"]: row for row in store.snapshot()}
+-    coord = Coordinator(store, mode, endpoint, encoder, retrieval, seed, greedy)
++    coord = Coordinator(store, mode, endpoint, encoder, retrieval, seed, greedy,
++                        native_intent_policy=native_intent_policy)
+     accepted = time.monotonic()
+     with ThreadPoolExecutor(max_workers=1) as pool:
+         arrival = None

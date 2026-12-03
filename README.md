@@ -12,7 +12,6 @@ Linda 2.0 interprets natural-language requests as typed Linda operations and che
 | [`Aug_MaintNorm/`](Aug_MaintNorm/) | Builds the benchmark, runs the evaluation, computes safety metrics, and compares against OWL-T. |
 | [`Aug_MaintNorm/QwenReplication/`](Aug_MaintNorm/QwenReplication/) | Qwen evaluation plans and Gemma–Qwen comparison scripts. |
 | [`Robustness/`](Robustness/) | Matched-policy replay, independent-request scoring, and concurrent acquisition tests. |
-| [`Figures/`](Figures/) | Generates the results plot and architecture diagrams. |
 | [`reproduce.py`](reproduce.py) | Main entry point for offline verification using the full archive. |
 | [`paired_error_analysis.py`](paired_error_analysis.py) | Exploratory analysis of paired errors, company breakdowns, and error penalties. |
 
